@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Explorer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #3f51b5; /* Indigo/Blue for main accents */
+        --secondary-color: #ffc107; /* Amber for highlights */
+        --background-color: white;
+        --text-color: #212121; /* Dark grey for better readability */
+        --header-bg: rgba(
+          63,
+          81,
+          181,
+          0.9
+        ); /* Semi-transparent Primary Color */
+        --card-bg: #444;
+        --card-text: white;
+        --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --shadow-dark: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Basic Reset and Typography */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+        line-height: 1.6;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* Wrapper for Background */
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        min-height: 100vh;
+        background-image: url(./images/bg-image.png); /* Replace with your image */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      /* --- Header and Navigation --- */
+      header {
+        position: sticky;
+        top: 10px;
+        z-index: 100;
+        width: 95%; /* Increased width for more space */
+        max-width: 1400px;
+        backdrop-filter: blur(6px);
+        /* background-color: var(--header-bg); */
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: var(--shadow-dark);
+        margin-bottom: 20px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+      }
+      nav ul li {
+        margin-left: 20px;
+      }
+      nav ul li a {
+        font-weight: 600;
+        padding: 5px 0;
+        border-bottom: 2px solid transparent;
+        transition: border-bottom-color 0.3s ease;
+      }
+      nav ul li a:hover {
+        border-bottom-color: var(--secondary-color);
+      }
+
+      /* Hamburger Menu Toggle Button */
+      .menu-toggle {
+        display: none; /* Hidden by default on desktop */
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: white;
+      }
+
+      /* --- Hero Carousel --- */
+      .hero-corousel {
+        width: 95%;
+        max-width: 1200px;
+        height: 70vh; /* Reduced height for better visibility of other content */
+        margin-top: 2%;
+        border-radius: 20px;
+        box-shadow: var(--shadow-dark);
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        transition: background-image 0.9s ease-in-out;
+      }
+
+      .hero-corousel button {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        background-color: rgba(0, 0, 0, 0.3);
+        color: white;
+        font-size: 1.5rem;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: border-color 0.3s, transform 0.3s, background-color 0.3s;
+      }
+      .hero-corousel button:hover {
+        transform: scale(1.1);
+        border-color: white;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .text-container {
+        color: white;
+        text-align: center;
+        max-width: 600px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 10px;
+      }
+      .text-container h1 {
+        font-size: 3rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .text-hide {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      /* --- Card Section --- */
+      main {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+      }
+      .card-container {
+        width: 95%;
+        max-width: 1400px;
+        margin-top: 50px;
+        padding: 10px;
+        display: grid;
+        /* The key for responsiveness: auto-fit and minmax */
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        justify-content: center;
+      }
+      .card {
+        background-color: var(--card-bg);
+        color: var(--card-text);
+        box-shadow: var(--shadow-dark);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .card .img {
+        width: 100%;
+        height: 200px; /* Fixed height for consistent look */
+        overflow: hidden;
+      }
+      .card .img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .card:hover .img img {
+        transform: scale(1.05);
+      }
+
+      .card .txt {
+        padding: 15px;
+        flex-grow: 1; /* Allows text content to take up remaining space */
+      }
+      .card .txt h3 {
+        font-size: 1.4rem;
+        margin-bottom: 5px;
+      }
+      .card .txt p#duration {
+        font-style: italic;
+        color: var(--secondary-color);
+        margin-bottom: 10px;
+      }
+      .card .txt p#description {
+        font-size: 0.9rem;
+      }
+
+      .features {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0 15px 15px;
+      }
+      .features span {
+        background-color: var(--primary-color);
+        color: white;
+        font-size: 0.8rem;
+        margin: 5px 5px 0 0;
+        padding: 5px 8px;
+        border-radius: 20px;
+      }
+
+      .card button {
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        border: none;
+        padding: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+      }
+      .card button:hover {
+        background-color: #ffb300; /* Darker Amber */
+        transform: translateY(-2px);
+      }
+
+      /* --- Theme Toggle Buttons (If you decide to re-add them) ---
+      .theme-box { ... }
+      */
+
+      /* --- Wrapper 2 (The second content block) --- */
+      .wrapper2 {
+        width: 100%;
+        min-height: 50vh; /* Changed from 120vh */
+        background-image: url(./images/bg-image01.png); /* Replace with your image */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+      }
+
+      /* ==================================
+         MEDIA QUERIES FOR RESPONSIVENESS
+         ================================== */
+
+      /* Tablet/Mobile (max-width 768px) */
+      @media (max-width: 768px) {
+        /* Header adjustments */
+        header {
+          padding: 10px 15px;
+        }
+        nav {
+          /* Navigation Menu (Hidden by default on mobile) */
+          display: none;
+          position: absolute;
+          top: 70px; /* Below the header */
+          left: 5%;
+          width: 90%;
+          color: black;
+          background-color: white;
+          border-radius: 10px;
+          box-shadow: var(--shadow-dark);
+        }
+        nav.open {
+          display: block; /* Show menu when 'open' class is added by JS */
+        }
+        nav ul {
+          flex-direction: column;
+          padding: 10px 0;
+        }
+        nav ul li {
+          margin: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        nav ul li:last-child {
+          border-bottom: none;
+        }
+        nav ul li a {
+          display: block;
+          padding: 10px 20px;
+        }
+        .menu-toggle {
+          display: block; /* Show hamburger icon */
+        }
+
+        /* Hero Carousel adjustments */
+        .hero-corousel {
+          height: 40vh;
+          padding: 0 10px;
+        }
+        .text-container h1 {
+          font-size: 2rem;
+        }
+
+        /* Card container will naturally wrap due to grid settings */
+        .card-container {
+          gap: 20px;
+        }
+      }
+
+      /* Small Mobile (max-width 480px) */
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 1.3rem;
+        }
+        .hero-corousel button {
+          height: 40px;
+          width: 40px;
+          font-size: 1.2rem;
+        }
+        .text-container h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <div class="logo">Travel Explorer</div>
+        <nav id="main-nav">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </header>
+      <main>
+        <section class="hero-corousel" id="heroCorousel">
+          <button class="crousel-btn" id="prev">&lt;</button>
+          <div class="text-container">
+            <h1 id="text-content">Your Journey Begins Here</h1>
+          </div>
+          <button class="crousel-btn" id="next">&gt;</button>
+        </section>
+        <h2 style="margin-top: 50px; font-size: 2.5rem; color: white">
+          Top Adventure Packages
+        </h2>
+        <section class="card-container" id="card-container"></section>
+      </main>
+    </div>
+    <div class="wrapper2">
+      <p style="font-size: 1.5rem">
+        Explore the world with freedom and confidence.
+      </p>
+    </div>
+
+    <script>
+      /* --- Corousel Code --- */
+      const corouselContainer = document.getElementById("heroCorousel");
+      const textContent = document.getElementById("text-content");
+      const nextBtn = document.getElementById("next");
+      const prevBtn = document.getElementById("prev");
+
+      // Placeholder image paths - ensure these are correct
+      const imageArray = [
+        "./images/image1.png",
+        "./images/image2.png",
+        "./images/image3.png",
+        "./images/image4.png",
+        "./images/image5.png",
+      ];
+      const textArray = [
+        "Your Journey Begins Here",
+        "Explore the Himalayan Peaks",
+        "Feel the Adventure Within",
+        "Discover the Unseen Nature",
+        "Live the Life of Wanderlust",
+      ];
+      let index = 0;
+
+      // Initial state
+      if (imageArray.length > 0) {
+        corouselContainer.style.backgroundImage = `url('${imageArray[index]}')`;
+        textContent.innerText = textArray[index];
+      }
+
+      function transitionCarousel(newIndex, direction) {
+        // Simple slide effect for text
+        textContent.classList.add("text-hide");
+        setTimeout(() => {
+          index = newIndex;
+          corouselContainer.style.backgroundImage = `url('${imageArray[index]}')`;
+          textContent.innerText = textArray[index];
+          textContent.classList.remove("text-hide");
+        }, 300); // Match this timeout to the transition time in CSS
+      }
+
+      function nextImage() {
+        let newIndex = (index + 1) % imageArray.length;
+        transitionCarousel(newIndex, "next");
+      }
+
+      function prevImage() {
+        let newIndex = (index - 1 + imageArray.length) % imageArray.length;
+        transitionCarousel(newIndex, "prev");
+      }
+
+      nextBtn.addEventListener("click", nextImage);
+      prevBtn.addEventListener("click", prevImage);
+
+      /* --- Card Data and Rendering --- */
+      const cardContainer = document.getElementById("card-container");
+      // Cleaned up and added more varied content
+      const contentArray = [
+        {
+          id: "PKG001",
+          image_name: "./images/card-img1.png",
+          title: "Ancient Sands Nomad Trek",
+          duration: "5 Days / 4 Nights",
+          price_usd: 890,
+          description:
+            "Cross the sweeping, silent dunes under the guidance of local experts. Experience true desert wilderness, sleep under a million stars, and trace the paths of ancient trade routes.",
+          features: [
+            "Nomadic Camping",
+            "Guided Camelback Riding",
+            "Sunset Dune Viewing",
+          ],
+        },
+        {
+          id: "PKG002",
+          image_name: "./images/card-img2.png",
+          title: "Tropical Island Diving Escape",
+          duration: "7 Days / 6 Nights",
+          price_usd: 1450,
+          description:
+            "Explore vibrant coral reefs and swim with exotic marine life. This package includes PADI certification courses and boat trips to secluded dive spots.",
+          features: [
+            "PADI Certified Dives",
+            "Beachfront Bungalow",
+            "All-Inclusive Meals",
+          ],
+        },
+        {
+          id: "PKG003",
+          image_name: "./images/card-img3.png",
+          title: "Northern Lights Arctic Adventure",
+          duration: "4 Days / 3 Nights",
+          price_usd: 1200,
+          description:
+            "Chase the Aurora Borealis in a remote Arctic location. Enjoy snowmobiling, ice fishing, and warm, traditional lodge accommodations.",
+          features: [
+            "Snowmobiling",
+            "Ice Fishing",
+            "Heated Cabin Stay",
+            "Photography Workshop",
+          ],
+        },
+        {
+          id: "PKG004",
+          image_name: "./images/card-img4.png",
+          title: "Highland Castle Exploration",
+          duration: "3 Days / 2 Nights",
+          price_usd: 650,
+          description:
+            "Immerse yourself in history with guided tours of ancient castles and ruins nestled in the mist-shrouded highlands. Includes traditional dinner.",
+          features: [
+            "Castle Tour",
+            "Whisky Tasting",
+            "Loch Cruise",
+            "Historical Guide",
+          ],
+        },
+        {
+          id: "PKG005",
+          image_name: "./images/card-img5.png",
+          title: "Rainforest Canopy Zipline Tour",
+          duration: "2 Days / 1 Night",
+          price_usd: 499,
+          description:
+            "Experience the jungle from above! High-speed ziplines, suspended bridges, and an overnight stay in an eco-friendly treehouse lodge.",
+          features: [
+            "Treehouse Lodge",
+            "Canopy Ziplining",
+            "Nature Walk",
+            "Local Cuisine",
+          ],
+        },
+        {
+          id: "PKG006",
+          image_name: "./images/card-img6.png",
+          title: "Volcanic Peak Climbing Expedition",
+          duration: "6 Days / 5 Nights",
+          price_usd: 1800,
+          description:
+            "A challenging ascent of a dormant volcano, offering breathtaking views and a truly rewarding physical and mental challenge.",
+          features: [
+            "Certified Mountain Guide",
+            "All Climbing Gear",
+            "High Altitude Camping",
+          ],
+        },
+      ];
+
+      function updateCards() {
+        cardContainer.innerHTML = ""; // Clear existing content
+        contentArray
+          .filter((content) => content)
+          .forEach((content) => {
+            // Filter out null/undefined objects
+            const div = document.createElement("div");
+            div.setAttribute("class", "card");
+            div.innerHTML = `
+            <div class="img">
+              <img src='${content.image_name}' alt='${content.title}'>
+            </div>
+            <div class="txt">
+              <h3>${content.title}</h3>
+              <p id='duration'>${content.duration} | $${content.price_usd}</p>
+              <p id="description">${content.description}</p>
+            </div>
+          `;
+
+            // Create and append features section
+            const featuresDiv = document.createElement("div");
+            featuresDiv.setAttribute("class", "features");
+            content.features.forEach((fet) => {
+              featuresDiv.innerHTML += `<span>${fet}</span>`;
+            });
+            div.appendChild(featuresDiv);
+
+            // Create and append Book Now button
+            const btn = document.createElement("button");
+            btn.textContent = "Book Now";
+            div.appendChild(btn);
+
+            cardContainer.appendChild(div);
+          });
+      }
+      updateCards();
+
+      /* --- Hamburger Menu Logic --- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mainNav = document.getElementById("main-nav");
+
+      menuToggle.addEventListener("click", () => {
+        mainNav.classList.toggle("open");
+      });
+
+      // Close menu when a link is clicked (mobile UX)
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mainNav.classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>
